@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>علملوجيا | جميع منصاتنا</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   الأساسيات
+===================================================== */
+
+:root{
+    --bg:#05030b;
+    --bg2:#0b0615;
+    --card:rgba(13,7,27,.78);
+
+    --purple:#9b4dff;
+    --purple2:#c06cff;
+    --purple-dark:#4b0082;
+
+    --white:#fff;
+    --text:#eee8f8;
+    --muted:#aaa0bb;
+
+    --border:rgba(155,77,255,.55);
+    --glow:rgba(155,77,255,.55);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Cairo",sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(155,77,255,.28),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 10% 50%,
+            rgba(75,0,130,.16),
+            transparent 30%
+        ),
+        var(--bg);
+
+    color:var(--white);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+}
+
+
+/* =====================================================
+   الخلفية
+===================================================== */
+
+.background{
+    position:fixed;
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:-5;
+}
+
+
+/* نجوم */
+
+.star{
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    background:#c47cff;
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 8px #9b4dff,
+        0 0 18px #9b4dff;
+
+    opacity:.7;
+
+    animation:starFloat linear infinite;
+}
+
+@keyframes starFloat{
+
+    0%{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.8;
+    }
+
+    85%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+
+}
+
+
+/* =====================================================
+   الأشكال الطافية
+===================================================== */
+
+.floating-shape{
+    position:absolute;
+
+    border:1px solid rgba(155,77,255,.45);
+
+    box-shadow:
+        0 0 12px rgba(155,77,255,.35),
+        inset 0 0 12px rgba(155,77,255,.08);
+
+    opacity:.45;
+
+    animation:shapeFloat ease-in-out infinite;
+}
+
+.shape-circle{
+    border-radius:50%;
+}
+
+.shape-square{
+    transform:rotate(30deg);
+}
+
+.shape-diamond{
+    transform:rotate(45deg);
+}
+
+.shape-controller{
+    width:75px;
+    height:45px;
+
+    border-radius:25px 25px 20px 20px;
+
+    border:2px solid rgba(155,77,255,.35);
+}
+
+.shape-controller::before{
+    content:"✦   ✦";
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    color:#9b4dff;
+
+    font-size:17px;
+
+    text-shadow:0 0 12px #9b4dff;
+}
+
+@keyframes shapeFloat{
+
+    0%,100%{
+        transform:translateY(0) rotate(0deg);
+    }
+
+    50%{
+        transform:translateY(-35px) rotate(90deg);
+    }
+
+}
+
+
+/* =====================================================
+   الحاوية
+===================================================== */
+
+.container{
+    width:min(1180px,94%);
+
+    margin:auto;
+
+    padding:25px 0 50px;
+}
+
+
+/* =====================================================
+   الهيدر
+===================================================== */
+
+header{
+    text-align:center;
+
+    padding:25px 10px 20px;
+
+    position:relative;
+}
+
+.logo{
+    font-size:clamp(55px,11vw,105px);
+
+    font-weight:900;
+
+    letter-spacing:-3px;
+
+    color:#fff;
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 15px var(--purple),
+        0 0 35px var(--purple),
+        0 0 70px var(--purple);
+
+    animation:logoGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlow{
+
+    from{
+        text-shadow:
+            0 0 5px #fff,
+            0 0 15px var(--purple),
+            0 0 30px var(--purple);
+    }
+
+    to{
+        text-shadow:
+            0 0 8px #fff,
+            0 0 25px var(--purple),
+            0 0 55px var(--purple),
+            0 0 90px var(--purple);
+    }
+
+}
+
+.subtitle{
+    color:#d8cce8;
+
+    font-size:clamp(14px,3vw,20px);
+
+    margin-top:5px;
+}
+
+.tagline{
+    display:inline-block;
+
+    margin-top:12px;
+
+    padding:7px 18px;
+
+    border:1px solid var(--border);
+
+    border-radius:30px;
+
+    color:var(--purple2);
+
+    background:rgba(155,77,255,.06);
+
+    box-shadow:
+        0 0 18px rgba(155,77,255,.15);
+
+    font-size:13px;
+}
+
+
+/* =====================================================
+   رسالة الترحيب
+===================================================== */
+
+.welcome{
+    position:fixed;
+
+    inset:0;
+
+    z-index:9999;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:rgba(0,0,0,.82);
+
+    backdrop-filter:blur(14px);
+
+    transition:.5s;
+}
+
+.welcome-card{
+
+    width:min(480px,95%);
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    text-align:center;
+
+    padding:30px 24px;
+
+    border:1px solid var(--border);
+
+    border-radius:28px;
+
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(155,77,255,.20),
+            transparent 48%
+        ),
+        #090510;
+
+    box-shadow:
+        0 0 25px rgba(155,77,255,.35),
+        0 0 90px rgba(75,0,130,.35);
+
+    animation:welcomeIn .7s ease;
+}
+
+@keyframes welcomeIn{
+
+    from{
+        opacity:0;
+        transform:scale(.85) translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+
+}
+
+.welcome-symbol{
+    width:80px;
+    height:80px;
+
+    margin:auto;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    border:1px solid var(--purple);
+
+    color:var(--purple2);
+
+    font-size:38px;
+
+    box-shadow:
+        0 0 15px var(--purple),
+        inset 0 0 20px rgba(155,77,255,.15);
+
+    animation:pulse 2.5s infinite;
+}
+
+@keyframes pulse{
+
+    50%{
+        box-shadow:
+            0 0 35px var(--purple),
+            inset 0 0 25px rgba(155,77,255,.25);
+    }
+
+}
+
+.welcome-card h2{
+    margin-top:18px;
+
+    font-size:27px;
+
+    text-shadow:0 0 15px var(--purple);
+}
+
+.welcome-card p{
+    margin-top:12px;
+
+    color:#ddd3e8;
+
+    line-height:2;
+
+    font-size:15px;
+}
+
+.welcome-team{
+    margin-top:17px;
+
+    color:var(--purple2);
+
+    font-size:18px;
+
+    font-weight:800;
+}
+
+.start-btn{
+
+    width:100%;
+
+    margin-top:22px;
+
+    padding:14px;
+
+    border:0;
+
+    border-radius:15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--purple-dark),
+            var(--purple)
+        );
+
+    color:#fff;
+
+    font-family:inherit;
+
+    font-size:18px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    box-shadow:0 0 20px rgba(155,77,255,.55);
+
+    transition:.3s;
+}
+
+.start-btn:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 0 35px rgba(155,77,255,.9);
+}
+
+
+/* =====================================================
+   شريط الأدوات
+===================================================== */
+
+.toolbar{
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    margin:20px 0 30px;
+}
+
+.search{
+
+    flex:1;
+
+    min-width:230px;
+
+    max-width:500px;
+
+    position:relative;
+}
+
+.search input{
+
+    width:100%;
+
+    padding:14px 48px 14px 18px;
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    outline:none;
+
+    background:rgba(10,5,20,.75);
+
+    color:#fff;
+
+    font-family:inherit;
+
+    font-size:14px;
+
+    box-shadow:
+        0 0 15px rgba(155,77,255,.08);
+
+    transition:.3s;
+}
+
+.search input:focus{
+
+    border-color:var(--purple2);
+
+    box-shadow:
+        0 0 20px rgba(155,77,255,.35);
+}
+
+.search span{
+
+    position:absolute;
+
+    right:17px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:var(--purple2);
+
+    font-size:20px;
+}
+
+.filter-btn{
+
+    padding:12px 20px;
+
+    border:1px solid var(--border);
+
+    border-radius:14px;
+
+    background:rgba(15,7,30,.7);
+
+    color:#eee;
+
+    font-family:inherit;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+
+    background:var(--purple);
+
+    box-shadow:
+        0 0 20px rgba(155,77,255,.6);
+
+    transform:translateY(-2px);
+}
+
+
+/* =====================================================
+   عنوان القسم
+===================================================== */
+
+.section-heading{
+
+    text-align:center;
+
+    margin:30px 0;
+
+}
+
+.section-heading h2{
+
+    font-size:25px;
+
+    color:#fff;
+
+    text-shadow:
+        0 0 15px var(--purple);
+
+}
+
+.section-heading p{
+
+    color:var(--muted);
+
+    font-size:13px;
+
+    margin-top:5px;
+}
+
+
+/* =====================================================
+   شبكة الكروت
+===================================================== */
+
+.platforms{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:18px;
+}
+
+
+/* =====================================================
+   الكارت
+===================================================== */
+
+.card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    min-height:310px;
+
+    padding:23px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    border:1px solid var(--border);
+
+    border-radius:21px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25,10,48,.78),
+            rgba(7,4,14,.90)
+        );
+
+    box-shadow:
+        0 0 10px rgba(155,77,255,.10),
+        inset 0 0 30px rgba(155,77,255,.025);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+    height:150px;
+
+    top:-80px;
+    left:-80px;
+
+    border-radius:50%;
+
+    background:var(--purple);
+
+    filter:blur(70px);
+
+    opacity:.13;
+}
+
+.card:hover{
+
+    transform:
+        translateY(-7px);
+
+    border-color:var(--purple2);
+
+    box-shadow:
+        0 0 12px rgba(155,77,255,.35),
+        0 0 35px rgba(155,77,255,.20),
+        inset 0 0 25px rgba(155,77,255,.05);
+}
+
+.card-number{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    padding:6px 12px;
+
+    border-radius:
+        0 0 14px 0;
+
+    border-right:1px solid var(--border);
+
+    border-bottom:1px solid var(--border);
+
+    background:rgba(155,77,255,.08);
+
+    color:var(--purple2);
+
+    font-size:12px;
+
+    font-weight:800;
+}
+
+.icon{
+
+    width:65px;
+    height:65px;
+
+    display:grid;
+    place-items:center;
+
+    margin-bottom:15px;
+
+    border-radius:18px;
+
+    border:1px solid var(--border);
+
+    background:
+        rgba(155,77,255,.08);
+
+    color:var(--purple2);
+
+    font-size:31px;
+
+    box-shadow:
+        0 0 18px rgba(155,77,255,.25),
+        inset 0 0 18px rgba(155,77,255,.08);
+
+    transition:.35s;
+}
+
+.card:hover .icon{
+
+    transform:
+        rotate(-4deg)
+        scale(1.07);
+
+    box-shadow:
+        0 0 30px rgba(155,77,255,.65);
+}
+
+.card h3{
+
+    font-size:19px;
+
+    color:#fff;
+
+    margin-bottom:5px;
+}
+
+.card .category{
+
+    color:var(--purple2);
+
+    font-size:12px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+}
+
+.card p{
+
+    color:#c7bdd3;
+
+    font-size:13px;
+
+    line-height:1.9;
+
+    flex:1;
+}
+
+.tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:6px;
+
+    margin-top:15px;
+}
+
+.tag{
+
+    padding:4px 9px;
+
+    border-radius:8px;
+
+    border:1px solid rgba(155,77,255,.28);
+
+    background:rgba(155,77,255,.06);
+
+    color:#cdb9df;
+
+    font-size:10px;
+}
+
+.card-btn{
+
+    display:block;
+
+    margin-top:17px;
+
+    padding:11px;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    color:#fff;
+
+    border:1px solid var(--purple);
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(75,0,130,.6),
+            rgba(155,77,255,.25)
+        );
+
+    box-shadow:
+        0 0 12px rgba(155,77,255,.18);
+
+    font-size:13px;
+
+    font-weight:800;
+
+    transition:.3s;
+}
+
+.card-btn:hover{
+
+    background:var(--purple);
+
+    box-shadow:
+        0 0 25px rgba(155,77,255,.7);
+
+    transform:translateY(-2px);
+}
+
+
+/* =====================================================
+   التواصل المباشر
+===================================================== */
+
+.contact-box{
+
+    margin-top:25px;
+
+    padding:30px;
+
+    border-radius:23px;
+
+    border:1px solid var(--border);
+
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(155,77,255,.13),
+            transparent 35%
+        ),
+        rgba(10,5,20,.82);
+
+    box-shadow:
+        0 0 25px rgba(155,77,255,.16);
+
+    text-align:center;
+}
+
+.contact-icon{
+
+    width:80px;
+    height:80px;
+
+    margin:0 auto 15px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    border:1px solid var(--purple);
+
+    font-size:35px;
+
+    color:var(--purple2);
+
+    box-shadow:
+        0 0 30px rgba(155,77,255,.5);
+}
+
+.contact-box h2{
+
+    color:var(--purple2);
+
+    font-size:24px;
+}
+
+.contact-box p{
+
+    color:#cfc4d9;
+
+    margin-top:7px;
+
+    font-size:14px;
+}
+
+.phone{
+
+    display:inline-block;
+
+    margin-top:15px;
+
+    color:#fff;
+
+    font-size:30px;
+
+    font-weight:900;
+
+    direction:ltr;
+
+    text-decoration:none;
+
+    text-shadow:
+        0 0 12px var(--purple),
+        0 0 30px var(--purple);
+
+    transition:.3s;
+}
+
+.phone:hover{
+    transform:scale(1.04);
+}
+
+
+/* =====================================================
+   بوتات التواصل
+===================================================== */
+
+.bots{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:18px;
+
+    margin-top:18px;
+}
+
+.bot-box{
+
+    padding:22px;
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    background:rgba(12,6,24,.75);
+
+    text-align:center;
+
+    transition:.3s;
+}
+
+.bot-box:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 0 25px rgba(155,77,255,.25);
+}
+
+.bot-icon{
+
+    font-size:35px;
+
+    color:var(--purple2);
+
+    margin-bottom:8px;
+}
+
+.bot-box h3{
+
+    font-size:18px;
+}
+
+.bot-box p{
+
+    color:#aaa0b7;
+
+    font-size:13px;
+
+    margin:7px 0 13px;
+}
+
+.bot-link{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:10px;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    border:1px solid var(--purple);
+
+    font-size:12px;
+
+    transition:.3s;
+}
+
+.bot-link:hover{
+
+    background:var(--purple);
+
+    box-shadow:
+        0 0 20px rgba(155,77,255,.6);
+}
+
+
+/* =====================================================
+   النهاية
+===================================================== */
+
+.final-message{
+
+    margin-top:25px;
+
+    padding:28px;
+
+    text-align:center;
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    background:rgba(10,5,20,.8);
+}
+
+.final-message h2{
+
+    color:var(--purple2);
+
+    font-size:25px;
+
+    margin-bottom:10px;
+}
+
+.final-message p{
+
+    color:#cfc5d8;
+
+    line-height:2;
+
+    font-size:14px;
+}
+
+.final-message strong{
+
+    color:#fff;
+
+}
+
+
+/* =====================================================
+   Footer
+===================================================== */
+
+footer{
+
+    margin-top:25px;
+
+    padding:22px;
+
+    border-top:1px solid rgba(155,77,255,.35);
+
+    text-align:center;
+
+    color:#8f849b;
+
+    font-size:12px;
+}
+
+.designer{
+
+    color:#ddd;
+
+    margin-bottom:5px;
+
+}
+
+.designer strong{
+
+    color:var(--purple2);
+
+    text-shadow:
+        0 0 12px var(--purple);
+}
+
+footer .brand{
+
+    color:var(--purple2);
+
+    font-weight:800;
+}
+
+
+/* =====================================================
+   إخفاء
+===================================================== */
+
+.hidden{
+    display:none !important;
+}
+
+
+/* =====================================================
+   ظهور الكروت
+===================================================== */
+
+.card{
+
+    animation:cardAppear .6s ease both;
+}
+
+@keyframes cardAppear{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* =====================================================
+   موبايل
+===================================================== */
+
+@media(max-width:850px){
+
+    .platforms{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .container{
+
+        width:92%;
+
+        padding-top:12px;
+
+    }
+
+    .logo{
+
+        font-size:57px;
+
+        letter-spacing:-2px;
+
+    }
+
+    .platforms{
+
+        grid-template-columns:1fr;
+
+        gap:14px;
+
+    }
+
+    .card{
+
+        min-height:290px;
+
+    }
+
+    .bots{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .toolbar{
+
+        align-items:stretch;
+
+    }
+
+    .search{
+
+        min-width:100%;
+
+    }
+
+    .filter-btn{
+
+        flex:1;
+
+        padding:10px 8px;
+
+        font-size:12px;
+
+    }
+
+    .welcome-card{
+
+        padding:25px 18px;
+
+    }
+
+    .welcome-card h2{
+
+        font-size:23px;
+
+    }
+
+    .phone{
+
+        font-size:25px;
+
+    }
+
+}
+
+
+/* =====================================================
+   تقليل الحركة لو الجهاز طالب ذلك
+===================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation-duration:.01ms !important;
+
+        animation-iteration-count:1 !important;
+
+        scroll-behavior:auto !important;
+
+        transition-duration:.01ms !important;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     الخلفية
+===================================================== -->
+
+<div class="background" id="background"></div>
+
+
+<!-- =====================================================
+     رسالة البداية
+===================================================== -->
+
+<div class="welcome" id="welcome">
+
+    <div class="welcome-card">
+
+        <div class="welcome-symbol">
+            ♡
+        </div>
+
+        <h2>
+            بسم الله الرحمن الرحيم
+        </h2>
+
+        <p>
+
+            اللهم صلِّ وسلم وبارك على سيدنا محمد ﷺ
+
+            <br>
+
+            سبحان الله وبحمده، سبحان الله العظيم 🤍
+
+            <br><br>
+
+            السلام عليكم ورحمة الله وبركاته 🌿
+
+            <br>
+
+            أهلًا بيكم في
+            <strong style="color:#b867ff;">
+                علملوجيا
+            </strong>
+
+            ❤️
+
+            <br><br>
+
+            نحن فريق علملوجيا نرحب بكم،
+            ونسأل الله أن يجعل ما نقدمه لكم
+            سببًا في نفعكم وتوفيقكم.
+
+        </p>
+
+        <div class="welcome-team">
+            ✦ فريق علملوجيا ✦
+        </div>
+
+        <button
+            class="start-btn"
+            onclick="startWebsite()"
+        >
+            تم ✓ — ابدأ الآن
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     المحتوى
+===================================================== -->
+
+<main class="container">
+
+
+<!-- =====================================================
+     الهيدر
+===================================================== -->
+
+<header>
+
+    <div class="logo">
+        علملوجيا
+    </div>
+
+    <div class="subtitle">
+        جميع منصات علملوجيا في مكان واحد
+    </div>
+
+    <div class="tagline">
+        🚀 كل ما تحتاجه... أقرب مما تتخيل
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     البحث والفلاتر
+===================================================== -->
+
+<div class="toolbar">
+
+    <div class="search">
+
+        <span>⌕</span>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="ابحث عن منصة..."
+        >
+
+    </div>
+
+    <button
+        class="filter-btn active"
+        onclick="filterCards('all',this)"
+    >
+        الكل
+    </button>
+
+    <button
+        class="filter-btn"
+        onclick="filterCards('telegram',this)"
+    >
+        تليجرام
+    </button>
+
+    <button
+        class="filter-btn"
+        onclick="filterCards('social',this)"
+    >
+        سوشيال
+    </button>
+
+    <button
+        class="filter-btn"
+        onclick="filterCards('contact',this)"
+    >
+        تواصل
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     العنوان
+===================================================== -->
+
+<div class="section-heading">
+
+    <h2>
+        ✦ منصات علملوجيا
+    </h2>
+
+    <p>
+        اختر المنصة التي تبحث عنها
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     الكروت
+===================================================== -->
+
+<section class="platforms" id="platforms">
+
+
+<!-- 01 -->
+
+<article class="card" data-type="telegram">
+
+    <span class="card-number">01</span>
+
+    <div class="icon">
+        📢
+    </div>
+
+    <h3>
+        علملوجيا | الأخبار وكل جديد
+    </h3>
+
+    <div class="category">
+        القناة الرئيسية
+    </div>
+
+    <p>
+        كل أخبار علملوجيا والتحديثات والمسابقات
+        والمشاريع والمنتجات والتطبيقات وكل جديد
+        بيحصل عندنا.
+    </p>
+
+    <div class="tags">
+        <span class="tag">أخبار</span>
+        <span class="tag">تحديثات</span>
+        <span class="tag">مسابقات</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://t.me/elmlogia"
+        target="_blank"
+    >
+        دخول إلى القناة ↗
+    </a>
+
+</article>
+
+
+<!-- 02 -->
+
+<article class="card" data-type="telegram">
+
+    <span class="card-number">02</span>
+
+    <div class="icon">
+        📚
+    </div>
+
+    <h3>
+        علملوجيا | تانية ثانوي
+    </h3>
+
+    <div class="category">
+        القناة التعليمية
+    </div>
+
+    <p>
+        ملفات PDF ومذكرات وملخصات وأسئلة ونصائح
+        وإعلانات وكل ما يخص طلاب تانية ثانوي.
+    </p>
+
+    <div class="tags">
+        <span class="tag">PDF</span>
+        <span class="tag">مذكرات</span>
+        <span class="tag">ملخصات</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://t.me/elmlogia_2sec"
+        target="_blank"
+    >
+        دخول إلى القناة ↗
+    </a>
+
+</article>
+
+
+<!-- 03 -->
+
+<article class="card" data-type="telegram">
+
+    <span class="card-number">03</span>
+
+    <div class="icon">
+        ❓
+    </div>
+
+    <h3>
+        Quiz | علملوجيا
+    </h3>
+
+    <div class="category">
+        الأسئلة والتدريبات
+    </div>
+
+    <p>
+        قناة مخصصة للأسئلة والتدريبات من الكتب
+        والمذكرات والمصادر المختلفة لمساعدتك
+        على التدريب.
+    </p>
+
+    <div class="tags">
+        <span class="tag">أسئلة</span>
+        <span class="tag">تدريب</span>
+        <span class="tag">اختبارات</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://t.me/Quiz_elmologia"
+        target="_blank"
+    >
+        حل الأسئلة ↗
+    </a>
+
+</article>
+
+
+<!-- 04 -->
+
+<article class="card" data-type="social">
+
+    <span class="card-number">04</span>
+
+    <div class="icon">
+        ▶
+    </div>
+
+    <h3>
+        علملوجيا | YouTube
+    </h3>
+
+    <div class="category">
+        الشروحات التعليمية
+    </div>
+
+    <p>
+        محتوى شرعي خاص بطلاب تانية ثانوي،
+        بشرح بسيط وقريب من طريقة تفكير الطالب.
+    </p>
+
+    <div class="tags">
+        <span class="tag">شرح</span>
+        <span class="tag">تعليم</span>
+        <span class="tag">فيديو</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://youtube.com/channel/UCaO3ch6AoPQwEXRll1D5zTA?si=ZulOm5FC_pqJdC3r"
+        target="_blank"
+    >
+        مشاهدة القناة ↗
+    </a>
+
+</article>
+
+
+<!-- 05 -->
+
+<article class="card" data-type="social">
+
+    <span class="card-number">05</span>
+
+    <div class="icon">
+        ♪
+    </div>
+
+    <h3>
+        علملوجيا | TikTok
+    </h3>
+
+    <div class="category">
+        محتوى سريع وقصير
+    </div>
+
+    <p>
+        نصائح للمذاكرة وتحفيز وفيديوهات وستوريهات
+        وأخبار ومعلومات وأفكار مهمة بطريقة سريعة.
+    </p>
+
+    <div class="tags">
+        <span class="tag">نصائح</span>
+        <span class="tag">تحفيز</span>
+        <span class="tag">فيديو</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://www.tiktok.com/@elmologia"
+        target="_blank"
+    >
+        مشاهدة الحساب ↗
+    </a>
+
+</article>
+
+
+<!-- 06 -->
+
+<article class="card" data-type="social">
+
+    <span class="card-number">06</span>
+
+    <div class="icon">
+        👥
+    </div>
+
+    <h3>
+        جروب طلاب الثانوية
+    </h3>
+
+    <div class="category">
+        جروب الفيسبوك
+    </div>
+
+    <p>
+        مكان للطلاب للمشاركة والنقاش وتبادل
+        المذكرات والملخصات والملفات وكل ما يفيد.
+    </p>
+
+    <div class="tags">
+        <span class="tag">مشاركة</span>
+        <span class="tag">نقاش</span>
+        <span class="tag">مجتمع</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://www.facebook.com/share/g/1DRhDeX8cr/"
+        target="_blank"
+    >
+        انضم للجروب ↗
+    </a>
+
+</article>
+
+
+<!-- 07 -->
+
+<article class="card" data-type="social">
+
+    <span class="card-number">07</span>
+
+    <div class="icon">
+        f
+    </div>
+
+    <h3>
+        صفحة علملوجيا
+    </h3>
+
+    <div class="category">
+        فيسبوك
+    </div>
+
+    <p>
+        أخبار المسابقات والتحديثات والمنتجات
+        والتطبيقات والأفكار الجديدة في علملوجيا.
+    </p>
+
+    <div class="tags">
+        <span class="tag">أخبار</span>
+        <span class="tag">تحديثات</span>
+        <span class="tag">مسابقات</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://www.facebook.com/share/19ShtFYD1S/"
+        target="_blank"
+    >
+        زيارة الصفحة ↗
+    </a>
+
+</article>
+
+
+<!-- 08 -->
+
+<article class="card" data-type="social">
+
+    <span class="card-number">08</span>
+
+    <div class="icon">
+        ☎
+    </div>
+
+    <h3>
+        قناة واتساب علملوجيا
+    </h3>
+
+    <div class="category">
+        WhatsApp
+    </div>
+
+    <p>
+        قناة خاصة بطلاب تانية ثانوي أزهر وعام
+        وبكالوريا، لكل الأخبار والحاجات المهمة.
+    </p>
+
+    <div class="tags">
+        <span class="tag">واتساب</span>
+        <span class="tag">أخبار</span>
+        <span class="tag">تانية ثانوي</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://whatsapp.com/channel/0029VbC7U1011ulXeJKshU2P"
+        target="_blank"
+    >
+        متابعة القناة ↗
+    </a>
+
+</article>
+
+
+<!-- 09 -->
+
+<article class="card" data-type="social">
+
+    <span class="card-number">09</span>
+
+    <div class="icon">
+        💬
+    </div>
+
+    <h3>
+        مجتمع واتساب
+    </h3>
+
+    <div class="category">
+        مجتمع ومشاركة
+    </div>
+
+    <p>
+        مكان للنقاش والأسئلة والمشاركة، بالإضافة
+        إلى ملفات PDF والمحتوى المفيد للطلاب.
+    </p>
+
+    <div class="tags">
+        <span class="tag">نقاش</span>
+        <span class="tag">PDF</span>
+        <span class="tag">مجتمع</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://chat.whatsapp.com/LoUgGnEnRTt8ZfgZzqLMzQ?s=cl&p=a&ilr=1"
+        target="_blank"
+    >
+        انضم للمجتمع ↗
+    </a>
+
+</article>
+
+
+<!-- 10 -->
+
+<article class="card" data-type="social">
+
+    <span class="card-number">10</span>
+
+    <div class="icon">
+        𝕏
+    </div>
+
+    <h3>
+        علملوجيا | X
+    </h3>
+
+    <div class="category">
+        الأخبار والتطورات
+    </div>
+
+    <p>
+        البوستات المهمة والتطورات والأخبار
+        والتحديثات الجديدة التي تحدث في علملوجيا.
+    </p>
+
+    <div class="tags">
+        <span class="tag">أخبار</span>
+        <span class="tag">تطورات</span>
+        <span class="tag">تحديثات</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://x.com/elmlogia"
+        target="_blank"
+    >
+        متابعة الحساب ↗
+    </a>
+
+</article>
+
+
+<!-- 11 -->
+
+<article class="card" data-type="contact">
+
+    <span class="card-number">11</span>
+
+    <div class="icon">
+        🤖
+    </div>
+
+    <h3>
+        بوت الاستفسارات
+    </h3>
+
+    <div class="category">
+        المساعدة والدعم
+    </div>
+
+    <p>
+        عندك سؤال أو استفسار أو اقتراح؟
+        ابعته لبوت الاستفسارات وإحنا هنشوفه
+        ونرد عليك بإذن الله.
+    </p>
+
+    <div class="tags">
+        <span class="tag">استفسار</span>
+        <span class="tag">مساعدة</span>
+        <span class="tag">دعم</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://t.me/Elmogia_bot"
+        target="_blank"
+    >
+        فتح البوت ↗
+    </a>
+
+</article>
+
+
+<!-- 12 -->
+
+<article class="card" data-type="contact">
+
+    <span class="card-number">12</span>
+
+    <div class="icon">
+        📤
+    </div>
+
+    <h3>
+        بوت مشاركة المحتوى
+    </h3>
+
+    <div class="category">
+        شارك محتواك
+    </div>
+
+    <p>
+        عندك ملخص أو مذكرة أو ملف مفيد؟
+        ابعته لنا، ولو مناسب ومفيد هنحاول
+        ننشره على منصات علملوجيا.
+    </p>
+
+    <div class="tags">
+        <span class="tag">محتوى</span>
+        <span class="tag">مشاركة</span>
+        <span class="tag">طلاب</span>
+    </div>
+
+    <a
+        class="card-btn"
+        href="https://t.me/elmlogia_help_Bot"
+        target="_blank"
+    >
+        شارك الآن ↗
+    </a>
+
+</article>
+
+
+</section>
+
+
+<!-- =====================================================
+     التواصل المباشر
+===================================================== -->
+
+<section class="contact-box">
+
+    <div class="contact-icon">
+        ☎
+    </div>
+
+    <h2>
+        نحن هنا لمساعدتك
+    </h2>
+
+    <p>
+        لو عندك استفسار أو مشكلة أو محتاج مساعدة،
+        متترددش تتواصل معانا.
+    </p>
+
+    <a
+        class="phone"
+        href="tel:01108173242"
+    >
+        01108173242
+    </a>
+
+    <p>
+        دعم سريع ومساعدة بإذن الله 🤍
+    </p>
+
+</section>
+
+
+<!-- =====================================================
+     البوتات
+===================================================== -->
+
+<div class="bots">
+
+    <div class="bot-box">
+
+        <div class="bot-icon">
+            🤖
+        </div>
+
+        <h3>
+            بوت الاستفسارات
+        </h3>
+
+        <p>
+            لأي سؤال أو استفسار أو اقتراح.
+        </p>
+
+        <a
+            class="bot-link"
+            href="https://t.me/Elmogia_bot"
+            target="_blank"
+        >
+            @Elmogia_bot ↗
+        </a>
+
+    </div>
+
+
+    <div class="bot-box">
+
+        <div class="bot-icon">
+            📤
+        </div>
+
+        <h3>
+            بوت مشاركة المحتوى
+        </h3>
+
+        <p>
+            شارك ملخصك أو مذكرتك أو أي محتوى مفيد.
+        </p>
+
+        <a
+            class="bot-link"
+            href="https://t.me/elmlogia_help_Bot"
+            target="_blank"
+        >
+            @elmlogia_help_Bot ↗
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     رسالة النهاية
+===================================================== -->
+
+<section class="final-message">
+
+    <h2>
+        🤍 أهلًا بيك في علملوجيا
+    </h2>
+
+    <p>
+
+        إحنا مش عاملين كل المنصات دي عشان نقول
+        عندنا منصات كتير وخلاص.
+
+        <br>
+
+        كل منصة ليها هدف وفايدة مختلفة،
+        وإحنا بنحاول نخلي علملوجيا مكان يجمع
+        كل حاجة الطالب محتاجها.
+
+        <br><br>
+
+        <strong>
+            عايز أخبار؟
+        </strong>
+        القناة الرئيسية.
+
+        <br>
+
+        <strong>
+            عايز ملفات ومذكرات؟
+        </strong>
+        قناة تانية ثانوي.
+
+        <br>
+
+        <strong>
+            عايز أسئلة؟
+        </strong>
+        قناة Quiz.
+
+        <br>
+
+        <strong>
+            عايز شرح؟
+        </strong>
+        YouTube.
+
+        <br>
+
+        <strong>
+            عايز تتفاعل؟
+        </strong>
+        الجروبات والمجتمعات.
+
+        <br><br>
+
+        ربنا يوفقنا جميعًا ويجعل ما نقدمه سببًا
+        في نفع طالب أو تسهيل معلومة عليه 🤍🌿
+
+    </p>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="designer">
+
+        ✒️ المصمم:
+
+        <strong>
+            عبدالخالق علي
+        </strong>
+
+    </div>
+
+    <div>
+
+        © جميع الحقوق محفوظة لـ
+
+        <span class="brand">
+            علملوجيا
+        </span>
+
+    </div>
+
+    <div style="margin-top:6px;">
+
+        صُنع بحب لخدمة الطلاب 🤍
+
+    </div>
+
+</footer>
+
+
+</main>
+
+
+<script>
+
+/* =====================================================
+   رسالة البداية
+===================================================== */
+
+function startWebsite(){
+
+    const welcome =
+        document.getElementById("welcome");
+
+    welcome.style.opacity = "0";
+
+    setTimeout(function(){
+
+        welcome.style.display = "none";
+
+    },500);
+
+}
+
+
+/* =====================================================
+   إنشاء النجوم والأشكال
+===================================================== */
+
+const background =
+    document.getElementById("background");
+
+
+/* النجوم */
+
+for(let i = 0; i < 55; i++){
+
+    const star =
+        document.createElement("div");
+
+    star.className = "star";
+
+    const size =
+        1.5 + Math.random() * 3;
+
+    star.style.width =
+        size + "px";
+
+    star.style.height =
+        size + "px";
+
+    star.style.left =
+        Math.random() * 100 + "%";
+
+    star.style.animationDuration =
+        7 + Math.random() * 12 + "s";
+
+    star.style.animationDelay =
+        Math.random() * 10 + "s";
+
+    background.appendChild(star);
+
+}
+
+
+/* الأشكال */
+
+const shapes = [
+    "shape-circle",
+    "shape-square",
+    "shape-diamond",
+    "shape-controller"
+];
+
+
+for(let i = 0; i < 22; i++){
+
+    const shape =
+        document.createElement("div");
+
+    shape.className =
+        "floating-shape " +
+        shapes[Math.floor(Math.random() * shapes.length)];
+
+    const size =
+        18 + Math.random() * 50;
+
+    if(!shape.classList.contains("shape-controller")){
+
+        shape.style.width =
+            size + "px";
+
+        shape.style.height =
+            size + "px";
+
+    }
+
+    shape.style.left =
+        Math.random() * 100 + "%";
+
+    shape.style.top =
+        Math.random() * 100 + "%";
+
+    shape.style.animationDuration =
+        6 + Math.random() * 9 + "s";
+
+    shape.style.animationDelay =
+        Math.random() * 6 + "s";
+
+    background.appendChild(shape);
+
+}
+
+
+/* =====================================================
+   البحث
+===================================================== */
+
+const searchInput =
+    document.getElementById("searchInput");
+
+const cards =
+    document.querySelectorAll(".card");
+
+
+searchInput.addEventListener("input",function(){
+
+    const value =
+        searchInput.value
+        .trim()
+        .toLowerCase();
+
+
+    cards.forEach(function(card){
+
+        const text =
+            card.innerText.toLowerCase();
+
+
+        if(text.includes(value)){
+
+            card.classList.remove("hidden");
+
+        }else{
+
+            card.classList.add("hidden");
+
+        }
+
+    });
+
+});
+
+
+/* =====================================================
+   الفلاتر
+===================================================== */
+
+function filterCards(type,button){
+
+    document
+    .querySelectorAll(".filter-btn")
+    .forEach(function(btn){
+
+        btn.classList.remove("active");
+
+    });
+
+
+    button.classList.add("active");
+
+
+    cards.forEach(function(card){
+
+        const cardType =
+            card.getAttribute("data-type");
+
+
+        if(
+            type === "all" ||
+            cardType === type
+        ){
+
+            card.classList.remove("hidden");
+
+        }else{
+
+            card.classList.add("hidden");
+
+        }
+
+    });
+
+
+    searchInput.value = "";
+
+}
+
+
+/* =====================================================
+   ظهور تدريجي للكروت
+===================================================== */
+
+cards.forEach(function(card,index){
+
+    card.style.animationDelay =
+        (index * .06) + "s";
+
+});
+
+</script>
+
+</body>
+  </html>
